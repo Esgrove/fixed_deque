@@ -91,6 +91,7 @@ A lightweight review is not an exemption from it.
 
 - **Rust edits**: `cargo fmt` (or `cargo fmt --check`),
   `cargo clippy --all-targets --all-features -- -Dwarnings`, and `cargo test --all-features`.
+- **Any edits**: `prek run --files <paths>` for the generic file checks.
 - Escalate to the deeper checks in `.agents/commands/all-checks.md` if a change affects public APIs,
   persistence formats, concurrency, or security (such a change is no longer merely cosmetic).
 

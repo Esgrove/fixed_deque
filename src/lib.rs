@@ -2519,8 +2519,8 @@ mod as_slices_tests {
     fn test_as_slices_empty() {
         let deque: Deque<i32> = Deque::new(5);
         let (front, back) = deque.as_slices();
-        assert!(front.is_empty());
-        assert!(back.is_empty());
+        assert_eq!(front, [0_i32; 0]);
+        assert_eq!(back, [0_i32; 0]);
     }
 
     #[test]
@@ -2596,7 +2596,7 @@ mod make_contiguous_tests {
     fn test_make_contiguous_empty() {
         let mut deque: Deque<i32> = Deque::new(5);
         let slice = deque.make_contiguous();
-        assert!(slice.is_empty());
+        assert_eq!(slice, [0_i32; 0]);
     }
 
     #[test]
@@ -2609,7 +2609,7 @@ mod make_contiguous_tests {
         deque.make_contiguous();
         let (front, back) = deque.as_slices();
         assert_eq!(front, &[1, 2, 3]);
-        assert!(back.is_empty());
+        assert_eq!(back, [0_i32; 0]);
     }
 }
 

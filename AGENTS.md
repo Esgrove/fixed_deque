@@ -35,6 +35,14 @@ cargo clippy --all-targets --all-features -- -Dwarnings
 cargo test --all-features
 ```
 
+Run the pre-commit hooks with `prek` for changed files.
+They run the generic file checks, `cargo fmt`,
+and `cargo clippy` both with the default features and with `--all-features`:
+
+```shell
+prek run --files <paths>
+```
+
 ```shell
 # Check the public API against the latest published version, as CI does
 cargo semver-checks

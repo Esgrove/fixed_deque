@@ -23,7 +23,7 @@ and the workflows in `.github/workflows/` before running commands.
 The current CI workflows are authoritative if this checklist becomes stale.
 
 1. Record `git status --short`, the host OS and architecture, and the available toolchain versions
-   (`cargo`, `rustc`, and `cargo-semver-checks`).
+   (`cargo`, `rustc`, `cargo-semver-checks`, and `prek`).
    Preserve existing work.
    Do not stage, commit, or run destructive Git commands.
    Do not clean build directories unless a check requires it.
@@ -40,6 +40,8 @@ The current CI workflows are authoritative if this checklist becomes stale.
 Run from the repository root, scoped to the selected area:
 
 - **Rust formatting**: `cargo fmt --check` (or `cargo fmt` when fixing).
+- Do not use autofixing pre-commit hooks in `check-only` mode.
+  In fix mode, run `prek run --all-files` as a final check and review any hook edits before finishing.
 - Keep semantic line breaks in touched Markdown, and check `.agents/commands/` and `.agents/rules/` as well.
 
 ## Rust
